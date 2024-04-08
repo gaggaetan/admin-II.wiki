@@ -50,11 +50,11 @@
 
 **Résultat:**
 
-![image](https://github.com/gaggaetan/admin-II/assets/146443967/a8b5c907-53fd-4798-a0f8-a28d098c5861)
+![image](https://github.com/gaggaetan/admin-II/assets/146443967/b888bbda-939b-4b23-af76-fd6d45f55e70)
 
 **Explication:**
 
 
 *    traceroute est une commande qui trace le chemin emprunté par les paquets de données vers une adresse IP spécifique.
-*    Elle permet d'identifier les nœuds traversés par les paquets, ce qui est utile pour diagnostiquer les éventuels problèmes de routage ou de latence.
+*    Elle permet d'identifier une liste des noeuds traversés par les paquets, ce qui est utile pour diagnostiquer les éventuels problèmes de routage ou de latence.
 *    Le résultat affiche une liste des sauts effectués par les paquets, montrant ainsi la route qu'ils prennent à travers le réseau jusqu'à la destination.

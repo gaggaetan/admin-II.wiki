@@ -14,26 +14,31 @@
 
 ## Serveurs Virtuels
 
-### Serveur HTTP / HTPPS pour www.l2-2.ephec-ti.be
+### Serveur HTTP / HTTPS pour www.l2-2.ephec-ti.be
 
 **Écoute sur le port 80 (HTTP):**
 * Redirige toutes les requêtes HTTP vers HTTPS en utilisant le statut de redirection 301 + https://...
 
 **Écoute sur le port 443 (HTTPS):**
 * Sert des fichiers statiques depuis /var/www/html/www/.
-> * Index sur index.html.
-> * Gère les requêtes PHP via fastcgi_pass en redirigeant ces requêtes vers un interpréteur PHP écoutant sur le port 9000.
+* Index sur index.html. * Gère les requêtes PHP via fastcgi_pass en redirigeant ces requêtes vers un interpréteur PHP écoutant sur le port 9000.
 
-* Écoute sur le port 80 (HTTP) :
-> * Sert des fichiers statiques depuis /var/www/html/www2/.
-> * Index sur index.html.
-> * Serveur HTTPS pour www2.l2-2.ephec-ti.be.
+***
+
+### Serveur HTTP www2.l2-2.ephec-ti.be
+
+**Écoute sur le port 80 (HTTP):**
+* Sert des fichiers statiques depuis /var/www/html/www2/.
+* Index sur index.html.
+* Serveur HTTPS pour www2.l2-2.ephec-ti.be.
+
+***
 
 ### Serveur HTTPS pour dev3.l2-2.ephec-ti.be
 
-* Écoute sur le port 443 (HTTPS) :
-> * Redirige toutes les requêtes vers un serveur backend sur l'adresse IP 54.37.12.177 au port 3000.
-> * Utilise des en-têtes pour gérer correctement l'adresse IP du client et le protocole utilisé dans la requête originale.
+**Écoute sur le port 443 (HTTPS):**
+* Redirige toutes les requêtes vers un serveur backend sur l'adresse IP 54.37.12.177 au port 3000.
+* Utilise des en-têtes pour gérer correctement l'adresse IP du client et le protocole utilisé dans la requête originale.
 
 # Résumé
 Ce fichier de configuration NGINX :

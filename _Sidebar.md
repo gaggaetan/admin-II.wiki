@@ -2,9 +2,9 @@
 * [Projet Admin II](https://github.com/gaggaetan/admin-II/wiki)
 # Services
 ## DNS
-* Implementation
-* Configuration
-* Sécurité
+* [Implementation](https://github.com/gaggaetan/admin-II/wiki/web_imp)
+* [Configuration](https://github.com/gaggaetan/admin-II/wiki/web_conf)
+* [Sécurité](https://github.com/gaggaetan/admin-II/wiki/web_sec)
 ## Web
 * Implementation
 * Configuration

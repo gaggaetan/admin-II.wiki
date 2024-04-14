@@ -50,8 +50,8 @@ Pour se défendre contre les attaques DDoS, BIND9 peut être configuré pour lim
 
 ## Implementation via conteneur:
 
-Pour implémenter BIND9 via docker nous devons prendre l'image de base officielle de BIND9 maintenu par l'ISC (Internet Systems Consortium) disponible a cette page du docker hub: [internetsystemsconsortium/bind9](https://hub.docker.com/r/internetsystemsconsortium/bind9)
-Ensuite, nous devons garder nos fichiers de config hors du conteneur afin de ne pas les perdre si il y a un crash ou une mauvaise manipulation du conteneur. Puis la dernière étape consiste a exposer le port TCP 53 & UDP 53, utilisé par le DNS.
+Pour mettre en place BIND9 via Docker, il est recommandé d'utiliser l'image de base officielle de BIND9, maintenue par l'Internet Systems Consortium (ISC), qui est disponible sur cette page du Docker Hub [internetsystemsconsortium/bind9](https://hub.docker.com/r/internetsystemsconsortium/bind9)
+Ensuite, il est crucial de conserver nos fichiers de configuration à l'extérieur du conteneur pour éviter leur perte en cas de crash ou de manipulation incorrecte du conteneur. La dernière étape consiste à exposer le port TCP 53 et UDP 53, qui sont utilisés par le service DNS.
 
 
 

@@ -48,3 +48,10 @@ Pour une sécurité accrue, BIND9 peut être exécuté dans un environnement chr
 Pour se défendre contre les attaques DDoS, BIND9 peut être configuré pour limiter le taux de requêtes acceptées de clients individuels.
 
 
+## Implementation via conteneur:
+
+Pour implémenter BIND9 via docker nous devons prendre l'image de base officielle de BIND9 maintenu par l'ISC (Internet Systems Consortium) disponible a cette page du docker hub: [internetsystemsconsortium/bind9](https://hub.docker.com/r/internetsystemsconsortium/bind9)
+Ensuite, nous devons garder nos fichiers de config hors du conteneur afin de ne pas les perdre si il y a un crash ou une mauvaise manipulation du conteneur. Puis la dernière étape consiste a exposer le port TCP 53 & UDP 53, utilisé par le DNS.
+
+
+

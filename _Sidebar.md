@@ -17,7 +17,7 @@
 * [Sécurité](https://github.com/gaggaetan/admin-II/wiki/mail_sec)
 ### Swarm
 
-# Analyses
+# Analyses / Documentation
 
 * [Documentation des procédures permettant de vérifier le fonctionnement d'un service-réseau](https://github.com/gaggaetan/admin-II/wiki/Documentation-des-procédures-permettant-de-vérifier-le-fonctionnement-d'un-service-réseau)
 # Bibliographie

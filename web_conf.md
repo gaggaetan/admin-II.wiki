@@ -43,7 +43,7 @@
 # Résumé
 Ce fichier de configuration NGINX :
 
-* Gère la redirection sécurisée de HTTP vers HTTPS pour www.lx-y.ephec-ti.be.
+* Gère la redirection sécurisée de HTTP vers HTTPS pour www.l2-2.ephec-ti.be.
 * Sert des contenus statiques et dynamiques pour différents sous-domaines.
 * Utilise des certificats Let’s Encrypt pour HTTPS.
 * Redirige certaines requêtes vers un backend spécifique, utile pour les architectures microservices ou lorsque certaines parties de votre application sont gérées par différents serveurs ou technologies.

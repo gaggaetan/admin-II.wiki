@@ -8,9 +8,7 @@
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/dns_conf)
 
 ### Web
-* [Implementation](https://github.com/gaggaetan/admin-II/wiki/web_imp)
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/web_conf)
-* [Sécurité](https://github.com/gaggaetan/admin-II/wiki/web_sec)
 ### Mail
 * [Implementation](https://github.com/gaggaetan/admin-II/wiki/mail_imp)
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/mail_conf)

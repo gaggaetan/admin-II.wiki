@@ -6,7 +6,7 @@
 ### DNS
 * [Implementation](https://github.com/gaggaetan/admin-II/wiki/dns_imp)
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/dns_conf)
-* [Sécurité](https://github.com/gaggaetan/admin-II/wiki/dns_sec)
+
 ### Web
 * [Implementation](https://github.com/gaggaetan/admin-II/wiki/web_imp)
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/web_conf)

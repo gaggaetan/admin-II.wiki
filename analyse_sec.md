@@ -42,13 +42,28 @@ Et voici les menaces/vulnérabilités au niveau logiciel :
 | 2 | Cache Poisoning           | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
 | 3 | DDOS                      | Moyenne    | Fort      | Fort                | Redondance, back-up et service anti-DDOS|
 | 4 | Attaques brute force SSH  | Moyenne    | Fort      | Fort                | Mot de passe fort et utilisation de Fail2Ban|
-| 5 | Injections SQL            | Moyenne    | Faible    | Moyen               | Utilisation de pare-feu applicatif, utiliser des requêtes paramétrées et sécurisation des champs d’input |
-| 6 | Cross-Site Scripting      | Faible     | Moyen     | Moyen               | Échapper les données avant de les afficher et mettre en place une politique de sécurité des contenus (CSP)  |
+| 5 | Injections SQL            | Moyenne    | Faible    | Moyen               | Utilisation de pare-feu applicatif et utilisation des requêtes paramétrées|
+| 6 | Cross-Site Scripting      | Faible     | Moyen     | Moyen               | Échapper les données avant de les afficher|
 | 7 | Spam                      | Élevée     | Faible    | Faible              | Activer SpamAssassin et configurer DMARC|
 | 8 | Phishing                  | Élevée     | Moyen     | Faible              | Activer SpamAssassin et configurer DMARC|
 | 9 | Menace physique du serveur| Faible     | Fort      | Moyen               | Nous n'avons aucune emprise sur les serveurs d'OVH|
 
 ## 4. Contre-mesures
+
+* **Le DNSSEC** : Le DNSSEC (Domain Name System Security Extensions, extensions de sécurité du système de noms de domaine) est une signature cryptographique qui est ajoutée aux enregistrements DNS afin de sécuriser les données transmises sur les réseaux IP en garantissant l'authenticité et l'intégrité des données DNS.
+
+* **La redondance, back-up et service anti-DDOS** : En ayant des systèmes redondants et des sauvegardes régulières, une organisation peut rapidement restaurer ses services après une attaque DDoS. Les services anti-DDoS (WAF), dont ce qu'on appelle des pare-feux applicatifs web. Il s'agit d'un dispositif qui sert à bloquer une attaque DDos. Son principe de fonctionnement est simple en théorie. Néanmoins, dans la pratique, il nécessite la mobilisation d'un certain nombre de ressources.
+
+* **Mot de passe fort et utilisation de Fail2Ban** : Utiliser des mots de passe forts et des politiques de gestion des mots de passe robustes est une première ligne de défense contre les attaques par force brute et les compromissions de compte. Fail2Ban est un logiciel qui surveille les tentatives de connexion échouées et bloque automatiquement les adresses IP suspectes après un certain nombre de tentative de connexion, réduisant ainsi le risque d'attaques par brute force.
+
+* **Utilisation de pare-feu applicatif et utilisation des requêtes paramétrées** : Les pare-feu applicatifs inspectent et filtrent le trafic HTTP/HTTPS au niveau de l'application pour détecter et bloquer les attaques web, telles que les injections SQL, les attaques XSS et les attaques de contournement d'authentification. Lorsqu’un développeur utilise des requêtes paramétrées, il doit définir l’intégralité du code SQL, puis passer chaque paramètre. Il est donc impossible pour un attaquant de modifier l’objet de la requête ultérieurement.
+
+* **Échapper les données avant de les afficher** : Il vous faut considérer que tous les éléments Internet ne sont pas sécurisés. Il faut les vérifier avant que le serveur Web ne puisse les recevoir. La méthode la plus sûre est de l’insérer sur une liste blanche. Le fait de scanner les ressources arrivant sur votre site Internet et d’autoriser l’accès seulement aux contenus fiables constitue un excellent moyen de protection contre le type de faille de sécurité cross-site scripting. Iil vous faut considérer que tous les éléments Internet ne sont pas sécurisés. Il faut les vérifier avant que le serveur Web ne puisse les recevoir. La méthode la plus sûre est de l’insérer sur une liste blanche (comme dans le module de navigateur NoScript). Le fait de scanner les ressources arrivant sur votre site Internet et d’autoriser l’accès seulement aux contenus fiables constitue un excellent moyen de protection contre le type de faille de sécurité cross-site scripting.  
+
+* **Activer SpamAssassin et configurer DMARC** : SpamAssassin est un logiciel anti-spam qui analyse les e-mails entrants et les filtre en fonction de divers critères pour identifier et bloquer les e-mails non sollicités, il vérifie également si l'adresse du site Web du destinataire et du serveur à partir duquel l'e-mail a été envoyé n'est pas inclus dans des bases anti-spam spéciales (listes noires), et valide également l'e-mail en termes de normes généralement acceptées. Le DMARC (Message Authentication Reporting et Conformance) basé sur le domaine est un protocole de sécurité des e-mails. Le DMARC vérifie les expéditeurs d'e-mails en s'appuyant sur les protocoles DNS, DKIM et SPF et annonce ce qu’il faut faire en cas d’échec d’un test de validation d’un email.
+
+
+
 
 ## 5. Gestion des risques résiduels et procédures de détection/réaction/récupération
 

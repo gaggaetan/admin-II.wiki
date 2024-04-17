@@ -5,7 +5,7 @@ La sécurité informatique est un point important au sein d'une infrastructure I
 Dans le cadre de ce projet, nous avons un client fictif sous le nom de Woodytoys qui aimerait digitaliser son entreprise et avoir le contrôle et la gestion de l’infrastructure informatique
 
 ## 1. Identification des biens
-Woodytoys dispose premièrement de 3 serveurs privé virtuel pour héberger l’ensemble de l’infrastructure.  Ces serveurs sont essentiels car ils assurent le bon fonctionnement des services critiques. Ensuite, sur ces VPS, il se trouve plusieurs bien immateriel et logique, nous allons les classer selon la valeur et l’importance de ces biens.
+Woodytoys dispose premièrement d'un serveurs privé virtuel pour héberger l’ensemble de l’infrastructure.  Ce serveur est essentiels car il assure le bon fonctionnement des services critiques. Ensuite, sur ces VPS, il se trouve plusieurs bien immateriel et logique, nous allons les classer selon la valeur et l’importance de ces biens.
 
 * **Base de données MariaDB** : Ce bien est de la plus haute importance et la plus critique car il contient toutes les informations privées de l'entreprise, telles que les données clients, les transactions financières et les informations de produits. Une perte, un vol ou une altération de ces données pourrait avoir des conséquences désastreuses tant sur le plan opérationnel que financier.
 * **Docker Swarm** : Ce système de haute disponibilité est crucial pour le bon fonctionnement de l'infrastructure IT. Il permet de maintenir les services en fonctionnement même en cas de défaillance d'un composant, ce qui en fait un bien précieux pour la continuité des opérations.
@@ -13,6 +13,9 @@ Woodytoys dispose premièrement de 3 serveurs privé virtuel pour héberger l’
 * **Service PHP** : Ce service, qui gère le contenu dynamique des pages web, joue un rôle vital dans l'interaction avec les utilisateurs finaux et la personnalisation de l'expérience client. Bien que critique, son impact en cas de compromission est légèrement inférieur à celui des serveurs Web directement exposés.
 * **Serveur mail Postfix** : Important pour la communication interne et externe, sa compromission pourrait conduire à des pertes d'informations sensibles et à des attaques de phishing ciblées.
 * **Système DNS Bind9** : Bien qu'essentiel pour le routage des requêtes réseau, une compromission du DNS peut être mitigée plus rapidement et avec moins de conséquences directes sur les données critiques de l'entreprise par rapport aux autres biens listés.
+
+Nous pouvons représenter tout ces services avec ce schéma réseau qui montre comment l'infrastructure est faite : 
+![Shema réseau admin II](https://github.com/gaggaetan/admin-II/assets/104975033/93504a12-6d9d-4eb6-9cbc-38371c954ead)
 
 De plus, il existe d’autre bien immatériel et plutôt moral, tel que la réputation de l’entreprise, les données personnelles des clients et également nuire aux collaborateurs. Si une entreprise subit une attaque tel qu’un vol de données, la réputation de l’entreprise va se dégrader aux yeux du grand public, des clients pourraient voir leurs données personnelles apparaitre en ligne comme leurs adresse de livraison ou leurs email et se retrouver dans des base de données de spam etc. Les collaborateurs seront également affecté car cela pourrait avoir un effet boule de neige.
 

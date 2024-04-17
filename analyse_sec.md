@@ -19,6 +19,17 @@ De plus, il existe d’autre bien immatériel et plutôt moral, tel que la répu
 
 ## 2. Vulnerabilités et menaces
 
+Comme nous avons pu le voir, nous avons de nombreux biens dans notre infrastructure. Ces biens peuvent tous nous apporter des vulnérabilités différentes et donc nous amener à des menaces potentiellement utilisable par des personnes avec des intentions malveillantes. C’est pourquoi, il est intéressant de faire une liste de toutes ces vulnérabilité, que nos biens peuvent avoir d’un niveau logiciel et infrastructure pour avoir une vision clair de tout ce qui se passe réellement en production.
+Nous allons commencer par les menaces infrastructures : 
+
+* **Connection au VPS** : Pour la connexion au vps, nous utilisons un mot de passe fort avec un nombre de 3 tests maximum à la suite. Le port de connections ssh à été changer en « 50501 ». La connexion se fait pout toutes les personnes voulant se connecter dessus en tant qu’utilisateur « gaetan » qui n’a pas accès aux commande root. Mais celui est toujours accessible avec le même mots de passe (ce qui pourrait amener à des soucis de sécurité)
+* **Danger Infrastructure** : Pour l’infrastructure, nous utilisons un VPS loué chez OVH, cela nous permet de toujours avoir notre service « up and running ». La vulnérabilité de cette mise en place est le non contrôle absolu sur toute l’infrastructure en cas de soucis (coupure courant, incendie,…). Ce mécanisme veut aussi dire que nos informations les plus confidentielle qui ses trouve dans notre base de donné est administré par OVH.
+
+Et voici les menaces/vulnérabilités au niveau logiciel :
+* **DNS Bind9** : Pour le DNS nous avons une vulnérabilité bien connue qui est le cache poisoning qui consiste à changer les réponse du Dns dans son cache temporairement et rediriger ses utilisateurs vers la destination qu’on veut. Niveau vulnérabilités, nous aussi le DDOS de notre DNS qui est unique et pourrait être facilement down. On pourrait aussi l’utiliser pour générer un grand nombre de requêtes avec la recrutions.
+* **Web NGINX** : Pour notre site web qui est la vitrine du site, nous avons comme vulnérabilité la confidentialité de notre site web qui doit être en https pour utiliser TLS et crypter toutes les information lors du passage de celle-ci sur le web.
+
+
 ## 3. Analyse des risques
 | # | Menace                  | Probabilité| Impact    | Estimation du risque| Contre-mesure |
 |---|-------------------------|------------|-----------|---------------------|---------------|

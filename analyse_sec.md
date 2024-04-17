@@ -26,21 +26,22 @@ Nous allons commencer par les menaces infrastructures :
 * **Danger Infrastructure** : Pour l’infrastructure, nous utilisons un VPS loué chez OVH, cela nous permet de toujours avoir notre service « up and running ». La vulnérabilité de cette mise en place est le non contrôle absolu sur toute l’infrastructure en cas de soucis (coupure courant, incendie,…). Ce mécanisme veut aussi dire que nos informations les plus confidentielle qui ses trouve dans notre base de donné est administré par OVH.
 
 Et voici les menaces/vulnérabilités au niveau logiciel :
-* **DNS Bind9** : Pour le DNS nous avons une vulnérabilité bien connue qui est le cache poisoning qui consiste à changer les réponse du Dns dans son cache temporairement et rediriger ses utilisateurs vers la destination qu’on veut. Niveau vulnérabilités, nous aussi le DDOS de notre DNS qui est unique et pourrait être facilement down. On pourrait aussi l’utiliser pour générer un grand nombre de requêtes avec la recrutions.
+* **DNS Bind9** : Pour le DNS nous avons une vulnérabilité bien connue qui est le cache poisoning qui consiste à changer les réponse du Dns dans son cache temporairement et rediriger ses utilisateurs vers la destination qu’on veut. Niveau vulnérabilités, nous avons aussi le DDOS de notre DNS qui est unique et pourrait être facilement down. On pourrait aussi l’utiliser pour générer un grand nombre de requêtes avec la recrutions.
 * **Web NGINX** : Pour notre site web qui est la vitrine du site, nous avons comme vulnérabilité la confidentialité de notre site web qui doit être en https pour utiliser TLS et crypter toutes les information lors du passage de celle-ci sur le web.
 
 
 ## 3. Analyse des risques
-| # | Menace                  | Probabilité| Impact    | Estimation du risque| Contre-mesure |
-|---|-------------------------|------------|-----------|---------------------|---------------|
-| 1 | ID spoofing             | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
-| 2 | Cache Poisoning         | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
-| 3 | DDOS                    | Moyenne    | Fort      | Fort                | Redondance, back-up et service anti-DDOS|
-| 4 | Attaques brute force SSH| Faible     | Fort      | Moyen               |               |
-| 5 | Injections SQL          | Moyenne    | Moyen     | Moyen               |               |
-| 6 | Cross-Site Scripting    | Faible     | Moyen     | Moyen               |               |
-| 7 | Spam                    | Élevée     | Faible    | Faible              |               |
-| 8 | Phishing                | Élevée     | Moyen     | Faible              |               |
+| # | Menace                    | Probabilité| Impact    | Estimation du risque| Contre-mesure |
+|---|---------------------------|------------|-----------|---------------------|---------------|
+| 1 | ID spoofing               | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
+| 2 | Cache Poisoning           | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
+| 3 | DDOS                      | Moyenne    | Fort      | Fort                | Redondance, back-up et service anti-DDOS|
+| 4 | Attaques brute force SSH  | Moyenne    | Fort      | Fort                | Mot de passe fort et utilisation de Fail2Ban|
+| 5 | Injections SQL            | Moyenne    | Faible    | Moyen               | Utilisation de pare-feu applicatif, utiliser des requêtes paramétrées et sécurisation des champs d’input |
+| 6 | Cross-Site Scripting      | Faible     | Moyen     | Moyen               | Échapper les données avant de les afficher et mettre en place une politique de sécurité des contenus (CSP)  |
+| 7 | Spam                      | Élevée     | Faible    | Faible              | Activer SpamAssassin et configurer DMARC|
+| 8 | Phishing                  | Élevée     | Moyen     | Faible              | Activer SpamAssassin et configurer DMARC|
+| 9 | Menace physique du serveur| Faible     | Fort      | Moyen               | Nous n'avons aucune emprise sur les serveurs d'OVH|
 
 ## 4. Contre-mesures
 

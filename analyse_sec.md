@@ -20,6 +20,16 @@ De plus, il existe d’autre bien immatériel et plutôt moral, tel que la répu
 ## 2. Vulnerabilités et menaces
 
 ## 3. Analyse des risques
+| # | Menace                  | Probabilité| Impact    | Estimation du risque| Contre-mesure |
+|---|-------------------------|------------|-----------|---------------------|---------------|
+| 1 | ID spoofing             | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
+| 2 | Cache Poisoning         | Faible     | Fort      | Moyen               | Configurer le DNSSEC|
+| 3 | DDOS                    | Moyenne    | Fort      | Fort                | Redondance, back-up et service anti-DDOS|
+| 4 | Attaques brute force SSH| Faible     | Fort      | Moyen               |               |
+| 5 | Injections SQL          | Moyenne    | Moyen     | Moyen               |               |
+| 6 | Cross-Site Scripting    | Faible     | Moyen     | Moyen               |               |
+| 7 | Spam                    | Élevée     | Faible    | Faible              |               |
+| 8 | Phishing                | Élevée     | Moyen     | Faible              |               |
 
 ## 4. Contre-mesures
 

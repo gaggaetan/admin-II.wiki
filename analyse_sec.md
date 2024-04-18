@@ -16,6 +16,9 @@ Woodytoys dispose premièrement d'un serveurs privé virtuel pour héberger l’
 
 Nous pouvons représenter tout ces services avec ce schéma réseau qui montre comment l'infrastructure est faite : 
 ![Shema réseau admin II](https://github.com/gaggaetan/admin-II/assets/104975033/93504a12-6d9d-4eb6-9cbc-38371c954ead)
+Dans ce schéma réseau, nous pouvons voir que pour se connecter au VPS en SSH, nous devons utiliser le port 50501. Par défaut, tous les ports sont fermé sur le VPS niveau sécurité sauf ceux indiquer sur le schéma, comme par exemple : le 80 et 443 utiliser par le container WEB. nous allons aussi avoir 2 sous réseaux, un premier qui connecte le container WEB au PHP et aussi un deuxième qui connecte le PHP à la DB.
+
+
 
 De plus, il existe d’autre bien immatériel et plutôt moral, tel que la réputation de l’entreprise, les données personnelles des clients et également nuire aux collaborateurs. Si une entreprise subit une attaque tel qu’un vol de données, la réputation de l’entreprise va se dégrader aux yeux du grand public, des clients pourraient voir leurs données personnelles apparaitre en ligne comme leurs adresse de livraison ou leurs email et se retrouver dans des base de données de spam etc. Les collaborateurs seront également affecté car cela pourrait avoir un effet boule de neige.
 

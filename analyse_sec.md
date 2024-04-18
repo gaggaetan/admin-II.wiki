@@ -70,9 +70,74 @@ Et voici les menaces/vulnérabilités au niveau logiciel :
 
 ## 5. Gestion des risques résiduels et procédures de détection/réaction/récupération
 
+La gestion des risques résiduels implique l'acceptation, la mitigation ou le transfert des risques qui subsistent après que toutes les mesures de contrôle préventives ont été mises en place. Voici quelques approches spécifiques :
+
+1. **Acceptation des Risques:**
+* Critère d'Acceptation : Déterminer un seuil de risque acceptable pour l'entreprise. Si le risque résiduel est inférieur à ce seuil, il peut être accepté.
+* Surveillance Continue : Même les risques acceptés nécessitent une surveillance pour s'assurer qu'ils restent dans les limites acceptables.
+
+2. **Mitigation Supplémentaire:**
+* Renforcement des Contrôles : Améliorer les mesures de sécurité existantes, comme renforcer les politiques de mots de passe ou augmenter la redondance des systèmes critiques.
+* Formation et Sensibilisation : Continuer à former le personnel sur les meilleures pratiques de sécurité et les menaces émergentes.
+
+3. **Transfert des Risques:**
+* Assurances : Souscrire une assurance contre les cyberattaques peut aider à gérer les impacts financiers des incidents de sécurité.
+* Outsourcing : Externaliser certaines fonctions à des tiers spécialisés pour réduire l'exposition aux risques.
+
+###  Procédures de Détection, Réaction et Récupération
+
+1. **Détection:**
+* Surveillance des Systèmes : Utiliser des outils de surveillance réseau et des solutions SIEM (Security Information and Event Management) pour détecter les activités suspectes en temps réel.
+* Tests de Pénétration et Audits Réguliers : Réaliser périodiquement des tests de sécurité pour identifier et corriger les vulnérabilités.
+
+2. **Réaction:**
+* Plan de Réponse aux Incidents : Développer et maintenir un plan détaillé qui définit les rôles et les responsabilités, les procédures de communication et les étapes à suivre en cas d'incident.
+* Équipes d'Intervention : Constituer des équipes spécialisées prêtes à intervenir rapidement pour contenir et éliminer les menaces.
+
+3. **Récupération:**
+* Plans de Continuité des Activités et de Reprise après Sinistre : Préparer des plans pour assurer une reprise rapide et efficace des opérations après un incident, minimisant ainsi l'interruption des activités.
+* Sauvegardes Régulières : Mettre en place une politique de sauvegardes fréquentes et testées pour pouvoir restaurer rapidement les données en cas de perte.
+
+4. **Revues Post-Incident:**
+* Analyse des Causes Profondes : Après un incident, conduire une analyse pour identifier les causes profondes et ajuster les politiques de sécurité pour prévenir les incidents futurs.
+* Mise à jour des Plans de Réponse : Réviser et améliorer continuellement les plans de réponse aux incidents et de reprise après sinistre basés sur les leçons apprises.
+
+
 ## 6. Amélioration continue
 
+L’amélioration continue est un élément central dans la gestion de la sécurité informatique d'une infrastructure IT. Ce processus systématique vise à optimiser les pratiques, les procédures et les technologies au fil du temps pour renforcer la sécurité, accroître l'efficacité et réduire les risques. Voici comment l’amélioration continue peut être implémentée et entretenue au sein de l'entreprise :
+
+1. **Évaluation Baseline**
+L’amélioration commence par une évaluation complète de l’état actuel des systèmes, des politiques et des procédures. Cela inclut une cartographie précise des biens, une analyse des risques associés, et une revue des incidents de sécurité antérieurs. Cette évaluation sert de baseline pour mesurer les progrès et identifier les domaines nécessitant des améliorations.
+
+2. **Définition des Objectifs**
+Sur la base de l’évaluation initiale, définir des objectifs clairs et mesurables pour l'amélioration. Ces objectifs doivent être alignés avec les objectifs stratégiques de l'entreprise, tels que la réduction des temps d'arrêt, l'amélioration de la réponse aux incidents, et l'optimisation des coûts de sécurité.
+
+3. **Mise en Œuvre des Changements**
+Introduire des changements basés sur les priorités identifiées. Cela peut inclure la mise à jour de technologies obsolètes, la modification des processus de surveillance et de réponse, ou encore la formation continue du personnel sur les nouvelles menaces et les meilleures pratiques de sécurité. Chaque changement doit être soigneusement planifié et documenté pour garantir une transition fluide et efficace.
+
+4. **Surveillance et Revue**
+Une fois les changements mis en place, une surveillance continue est cruciale pour évaluer l'efficacité de ces nouvelles mesures. Utiliser des indicateurs de performance clés (KPIs) adaptés pour mesurer les améliorations, identifier les défaillances et ajuster les plans d'action. Les audits réguliers et les tests de pénétration périodiques aident également à détecter les vulnérabilités non identifiées lors des phases précédentes.
+
+5. **Feedback et Adaptation**
+Le feedback, qu'il soit interne ou issu de revues externes, est vital pour l’amélioration continue. Encourager une culture de transparence et de feedback constructif permet de découvrir rapidement les lacunes et d'adapter les stratégies en conséquence. La capacité d'adaptation est particulièrement importante dans un domaine comme la cybersécurité, où les menaces évoluent constamment.
+
+6. **Documentation et Formation**
+Documenter chaque étape du processus d'amélioration est essentiel pour maintenir la cohérence et faciliter l'orientation des nouvelles recrues. La documentation détaillée aide également lors des audits de conformité et des revues de sécurité. Parallèlement, une formation régulière et mise à jour du personnel assure que l'équipe reste compétente face aux nouveaux défis de sécurité.
+
+7. **Revue Itérative**
+L'amélioration continue est un cycle sans fin. Chaque cycle de revue doit être suivi par une nouvelle phase de planification, d'exécution et de revue. Ainsi, l'entreprise peut rester proactive face aux menaces et alignée avec les meilleures pratiques du secteur.
+
+En intégrant ces principes d’amélioration continue dans sa stratégie de sécurité, l'entreprise peut non seulement augmenter la sécurité de son infrastructure mais aussi optimiser ses opérations et maintenir une posture de sécurité dynamique et réactive face aux menaces informatiques en évolution.
 
 ***
 
 ### Bibliograpie
+* [Risque IT Gestion des risques](https://partenordigital.com/2023/07/risque-it-risques-informatiques-cybersecurite/)
+* [Risques informatiques](http://www.clusib.be/wp/wp-content/uploads/2012/11/Risquesinformatiques_fr.pdf.pdf)
+* [Cyber security managment](https://www.cybersecuritycoalition.be/content/uploads/cybersecurity-incident-management-guide-FR.pdf)
+* [Plan reponse incidents](https://www.varonis.com/fr/blog/plan-reponse-incidents)
+* [Continuous Improvment](https://www.atlassian.com/fr/agile/project-management/continuous-improvement)
+* [Process Improvement Methodologies](https://asana.com/fr/resources/process-improvement-methodologies)
+* [Amélioration continue : le cycle de qualité IT](https://www.antares.fr/amelioration-continue/#:~:text=Le%20principe%20de%20l%27amélioration,niveaux%20de%20performance%20plus%20élevés.)
+

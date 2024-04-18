@@ -108,24 +108,31 @@ La gestion des risques résiduels implique l'acceptation, la mitigation ou le tr
 L’amélioration continue est un élément central dans la gestion de la sécurité informatique d'une infrastructure IT. Ce processus systématique vise à optimiser les pratiques, les procédures et les technologies au fil du temps pour renforcer la sécurité, accroître l'efficacité et réduire les risques. Voici comment l’amélioration continue peut être implémentée et entretenue au sein de l'entreprise :
 
 1. **Évaluation Baseline**
+
 L’amélioration commence par une évaluation complète de l’état actuel des systèmes, des politiques et des procédures. Cela inclut une cartographie précise des biens, une analyse des risques associés, et une revue des incidents de sécurité antérieurs. Cette évaluation sert de baseline pour mesurer les progrès et identifier les domaines nécessitant des améliorations.
 
 2. **Définition des Objectifs**
+
 Sur la base de l’évaluation initiale, définir des objectifs clairs et mesurables pour l'amélioration. Ces objectifs doivent être alignés avec les objectifs stratégiques de l'entreprise, tels que la réduction des temps d'arrêt, l'amélioration de la réponse aux incidents, et l'optimisation des coûts de sécurité.
 
 3. **Mise en Œuvre des Changements**
+
 Introduire des changements basés sur les priorités identifiées. Cela peut inclure la mise à jour de technologies obsolètes, la modification des processus de surveillance et de réponse, ou encore la formation continue du personnel sur les nouvelles menaces et les meilleures pratiques de sécurité. Chaque changement doit être soigneusement planifié et documenté pour garantir une transition fluide et efficace.
 
 4. **Surveillance et Revue**
+
 Une fois les changements mis en place, une surveillance continue est cruciale pour évaluer l'efficacité de ces nouvelles mesures. Utiliser des indicateurs de performance clés (KPIs) adaptés pour mesurer les améliorations, identifier les défaillances et ajuster les plans d'action. Les audits réguliers et les tests de pénétration périodiques aident également à détecter les vulnérabilités non identifiées lors des phases précédentes.
 
 5. **Feedback et Adaptation**
+
 Le feedback, qu'il soit interne ou issu de revues externes, est vital pour l’amélioration continue. Encourager une culture de transparence et de feedback constructif permet de découvrir rapidement les lacunes et d'adapter les stratégies en conséquence. La capacité d'adaptation est particulièrement importante dans un domaine comme la cybersécurité, où les menaces évoluent constamment.
 
 6. **Documentation et Formation**
+
 Documenter chaque étape du processus d'amélioration est essentiel pour maintenir la cohérence et faciliter l'orientation des nouvelles recrues. La documentation détaillée aide également lors des audits de conformité et des revues de sécurité. Parallèlement, une formation régulière et mise à jour du personnel assure que l'équipe reste compétente face aux nouveaux défis de sécurité.
 
 7. **Revue Itérative**
+
 L'amélioration continue est un cycle sans fin. Chaque cycle de revue doit être suivi par une nouvelle phase de planification, d'exécution et de revue. Ainsi, l'entreprise peut rester proactive face aux menaces et alignée avec les meilleures pratiques du secteur.
 
 En intégrant ces principes d’amélioration continue dans sa stratégie de sécurité, l'entreprise peut non seulement augmenter la sécurité de son infrastructure mais aussi optimiser ses opérations et maintenir une posture de sécurité dynamique et réactive face aux menaces informatiques en évolution.

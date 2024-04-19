@@ -146,5 +146,7 @@ En intégrant ces principes d’amélioration continue dans sa stratégie de sé
 * [Plan reponse incidents](https://www.varonis.com/fr/blog/plan-reponse-incidents)
 * [Continuous Improvment](https://www.atlassian.com/fr/agile/project-management/continuous-improvement)
 * [Process Improvement Methodologies](https://asana.com/fr/resources/process-improvement-methodologies)
-* [Amélioration continue : le cycle de qualité IT](https://www.antares.fr/amelioration-continue/#:~:text=Le%20principe%20de%20l%27amélioration,niveaux%20de%20performance%20plus%20élevés.)
+* [Amélioration continue : le cycle de qualité IT](https://www.antares.fr/amelioration-continue/
+* ChatGPT à été utilisé afin de corriger les fautes d'orthographe en gardant la structure originelle.
+#:~:text=Le%20principe%20de%20l%27amélioration,niveaux%20de%20performance%20plus%20élevés.)
 

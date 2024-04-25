@@ -15,7 +15,7 @@ Woodytoys dispose premièrement d'un serveur privé virtuel pour héberger l’e
 * **Système DNS Bind9** : Bien qu'essentiel pour le routage des requêtes réseau, une compromission du DNS peut être mitigée plus rapidement et avec moins de conséquences directes sur les données critiques de l'entreprise par rapport aux autres biens listés.
 
 Nous pouvons représenter tous ces services avec ce schéma réseau qui montre comment l'infrastructure est faite :  
-![Shema réseau admin II](https://github.com/gaggaetan/admin-II/assets/104975033/93504a12-6d9d-4eb6-9cbc-38371c954ead)
+![Schemas réseau](https://github.com/gaggaetan/admin-II/assets/104975033/4cb3dd30-bdc9-4421-9a5d-2e52be9a47d8)
 Dans ce schéma réseau, nous pouvons voir que pour se connecter au VPS en SSH, nous devons utiliser le port 50501. Par défaut, tous les ports sont fermés sur le VPS niveau sécurité sauf ceux indiqués sur le schéma, comme par exemple : le 80 et 443 utilisés par le conteneur WEB. Nous allons aussi avoir 2 sous-réseaux, un premier qui connecte le conteneur WEB au PHP et aussi un deuxième qui connecte le PHP à la DB.
 
 

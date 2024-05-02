@@ -93,6 +93,4 @@ server {
 ```
 On peut ici voir que les requêtes `/api/Product` sont rediriger vers `http://api-2:5000` (api-2 est ici le nom du service dans le docker compose), les autres requêtes pour le `/API` sont rediriger vers `http://api-1:5000` Et nous avons aussi toutes les autres requêtes qui sont rediriger vers le serveur web ici `http://front:80`
 
-Une fois le tout configurer, nous pouvons relancer le tout et voir que les requêtes vont bien au bon micro services : 
-![image](https://github.com/gaggaetan/admin-II/assets/104975033/199cdcdb-5863-4ee7-8444-c5c0c5db71b1)
-
+## 2) Dans la configuration nginx, la redirection des endpoints /api/products/ vers l'api peut être améliorée en utilisant RabbitMQ pour la communication entre l'api et d'autres services. Au lieu de faire une redirection directe, les autres services peuvent envoyer des messages à RabbitMQ concernant les actions à entreprendre avec les utilisateurs, et l'api peut les traiter en conséquence. Cela permet un couplage plus lâche entre les services et une meilleure résilience du système.

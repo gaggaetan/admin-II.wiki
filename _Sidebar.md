@@ -14,6 +14,7 @@
 * [Configuration](https://github.com/gaggaetan/admin-II/wiki/mail_conf)
 * [Sécurité](https://github.com/gaggaetan/admin-II/wiki/mail_sec)
 ### Swarm
+* https://github.com/gaggaetan/admin-II/wiki/swarm
 
 # Analyses / Documentation
 

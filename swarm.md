@@ -1,4 +1,4 @@
-# TP9
+# TP 9
 
 ## 1) Woodytoys sur Swarm
 
@@ -65,4 +65,34 @@ Particularités :
 * Stratégies de remplacement: Lorsque la mémoire cache atteint sa capacité maximale, des stratégies de remplacement sont nécessaires pour décider quelles données doivent être évincées de la cache pour faire de la place pour de nouvelles données. Les stratégies de remplacement les plus couramment utilisées incluent le LRU (Least Recently Used), qui supprime les données qui n'ont pas été accédées depuis longtemps, et le LFU (Least Frequently Used), qui supprime les données qui ont été accédées le moins souvent. Le choix de la stratégie de remplacement dépend souvent des caractéristiques spécifiques de l'application et des exigences de performance.
 * Mise en cache distribuée : Dans les environnements distribués, la mise en cache peut être distribuée sur plusieurs nœuds pour répartir la charge et garantir une haute disponibilité. Cependant, cela introduit également des défis supplémentaires en termes de cohérence des données et de synchronisation entre les nœuds de cache. Des solutions telles que la cohérence de cache distribuée et la synchronisation asynchrone peuvent être utilisées pour résoudre ces problèmes.
 
+# TP 10
+
+## 1) les micro services
+
+Nous allons maintenant implémenter des micro services dans notre configuration pour répartir la charge de nôtre API sur différentes machines plus facilement. Pour cela, nous avons tout d'abord créer 2 services API `API-1` et `API-2` notre `API-1` va servir à toutes les requêtes `API/*` , sauf les requêtes `API/products/*` qui seront gerés par notre `API-2`. Pour faire cette répartition, nous utiliserons un reverse Proxi avec Nginx et cette configuration ci : 
+```
+server {
+  listen 8080;
+
+  location ^~ /api/products/ {
+    proxy_pass http://api-2:5000;
+  }
+
+  location /api {
+    proxy_pass http://api-1:5000;
+  }
+
+  location / {
+    proxy_pass http://front:80;
+
+    # This limit has to stay because it's used to simulate a high traffic situation
+    limit_rate 300k;
+  }
+}
+
+```
+On peut ici voir que les requêtes `/api/Product` sont rediriger vers `http://api-2:5000` (api-2 est ici le nom du service dans le docker compose), les autres requêtes pour le `/API` sont rediriger vers `http://api-1:5000` Et nous avons aussi toutes les autres requêtes qui sont rediriger vers le serveur web ici `http://front:80`
+
+Une fois le tout configurer, nous pouvons relancer le tout et voir que les requêtes vont bien au bon micro services : 
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/199cdcdb-5863-4ee7-8444-c5c0c5db71b1)
 

@@ -43,6 +43,13 @@ Nous pouvons donc voir ici dans chrome, qu'à la première requête on à une la
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/842a6e10-e517-4976-9acf-f6d8bf564828)
 
 
+## 3 mise en place du CDN
+l'utilisation de CND permet 
+
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/67c555f8-78d9-457e-8c56-29df9d00ad27)
+
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/76505af9-7172-46c2-b9cb-d1d47df425a3)
+
 
 
 

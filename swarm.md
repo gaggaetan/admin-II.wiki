@@ -51,6 +51,22 @@ l'utilisation de CND permet
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/76505af9-7172-46c2-b9cb-d1d47df425a3)
 
 
+## Solution pour résoudre le problème de bottleneck de la base de donnée
 
+Solution : Mise en cache
+
+Avantage :
+
+* Amélioration des performances : La mise en cache permet de stocker temporairement des données fréquemment utilisées en mémoire cache, généralement plus rapide que l'accès à la base de données. Cela réduit les temps de latence des requêtes en évitant les accès répétés à la base de données, ce qui se traduit par une amélioration significative des performances globales du système. Les données étant préchargées en cache, les requêtes qui nécessitent ces données peuvent être servies plus rapidement.
+
+Inconvénients :
+
+* Problèmes de cohérence : L'un des principaux défis de la mise en cache est la gestion de la cohérence des données. Lorsque les données sont mises à jour dans la base de données, il est crucial de garantir que les données en cache sont également mises à jour pour éviter les incohérences. Cela peut nécessiter la mise en œuvre de mécanismes de validation et de rafraîchissement de la cache, ce qui peut ajouter de la complexité au système.
+* Coût de gestion : La mise en cache nécessite des ressources supplémentaires pour la gestion de la mémoire cache, y compris l'espace mémoire et la puissance de calcul pour les opérations de mise en cache, de validation et de rafraîchissement. Cela peut entraîner une surcharge supplémentaire pour le système, en particulier dans les environnements à grande échelle.
+
+Particularités :
+
+* Stratégies de remplacement: Lorsque la mémoire cache atteint sa capacité maximale, des stratégies de remplacement sont nécessaires pour décider quelles données doivent être évincées de la cache pour faire de la place pour de nouvelles données. Les stratégies de remplacement les plus couramment utilisées incluent le LRU (Least Recently Used), qui supprime les données qui n'ont pas été accédées depuis longtemps, et le LFU (Least Frequently Used), qui supprime les données qui ont été accédées le moins souvent. Le choix de la stratégie de remplacement dépend souvent des caractéristiques spécifiques de l'application et des exigences de performance.
+* Mise en cache distribuée : Dans les environnements distribués, la mise en cache peut être distribuée sur plusieurs nœuds pour répartir la charge et garantir une haute disponibilité. Cependant, cela introduit également des défis supplémentaires en termes de cohérence des données et de synchronisation entre les nœuds de cache. Des solutions telles que la cohérence de cache distribuée et la synchronisation asynchrone peuvent être utilisées pour résoudre ces problèmes.
 
 

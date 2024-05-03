@@ -45,6 +45,15 @@ Nous pouvons donc voir ici dans chrome, qu'à la première requête on à une la
 
 ## 3) mise en place du CDN
 
+L'utilisation de CND permet d'utiliser des réseau de serveurs répartis géographiquement. Son objectif principal est d’accélérer la diffusion de contenu sur Internet. En utilisant un serveur proche, le contenu est livré plus rapidement, ce qui réduit la latence et améliore l’expérience de l’utilisateur.
+
+Dans notre càs, pour gérer la répartition des requêtes vers les différents serveurs dans le monde, nous allons utiliser Gcore qui va automatiquement répartir les requêtes vers les serveurs approprier. Pour cela nous avons du créer un compte et configurer leurs service de CDN ressource, Pour ensuite ajouter dans notre Dns que chaque requête vers cdn.l2-2.ephec-ti.be soit gérer par Gcore et qu'ils les redirige vers le serveur le plus approprier.
+
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/67c555f8-78d9-457e-8c56-29df9d00ad27)
+
+Nous avons ensuite fait en sorte que l'image de fond de page de HTML, soit gérer par ce CDN
+
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/76505af9-7172-46c2-b9cb-d1d47df425a3)
 
 
 ## 4) Solution pour résoudre le problème de bottleneck de la base de donnée

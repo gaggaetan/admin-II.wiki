@@ -104,4 +104,5 @@ On peut ici voir que les requêtes `/api/Product` sont rediriger vers `http://ap
 
 ## 2) Communication Assynchrone  
 
-Dans la configuration nginx, la redirection des endpoints /api/products/ vers l'api peut être améliorée en utilisant RabbitMQ pour la communication entre l'api et d'autres services. Au lieu de faire une redirection directe, les autres services peuvent envoyer des messages à RabbitMQ concernant les actions à entreprendre avec les utilisateurs, et l'api peut les traiter en conséquence. Cela permet un couplage plus lâche entre les services et une meilleure résilience du système.
+
+

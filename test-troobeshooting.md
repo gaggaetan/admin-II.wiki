@@ -49,14 +49,14 @@ Après des recherches dans html, API et comment les autres requêtes de la page 
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/496911d2-1169-4dca-9cbb-47975da99f55)
 
  --------------------------------
-Et dans notre requte nous avons pas l’onglet payload avec le parametre. On à pu résoudre cela en corrigeant html qui contenant une erreur et la voici : ` hx-include="[order_id='order_id']"` => `hx-include="[name='order']"`
-Ensuite les paramètres se sont bien envoyer :
+Et dans notre requête nous avons pas l’onglet payload avec le paramètre ce qui nous montre que nos paramètres ne sont pas envoyer dans la requête. On à pu résoudre cela en corrigeant html qui contenais une erreur et la voici : ` hx-include="[order_id='order_id']"` => `hx-include="[name='order']"`
+Apres cette correction, on à pu voir que les paramètres s'envoyais correctement:
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/aac9af71-bf6b-4662-9564-738f3fae8094)
 
  
 Maintenant que l’information se trouve bien dans la requête, on devrait voir si API la reçoit bien ? Malheureusement non, car celui-ci va tenter de récupérer l’information en parametre avec le nom `product` avec ce bout de code : `product = request.args.get('product')` alors que comme vous pouvez voir dans l’image ci-dessus le nom du paramete est plutôt order. Une fois ce soucis régler avec ceci : `product = request.args.get(‘order’)`
 
-Et pour etre sur que tout est bien régler, on va faire en sorte que API renvoie le paramètre  en plus de ce qu’il envoie en signe de vérification voila donc nottre code final : 
+Et pour être sur que tout est bien régler, on va faire en sorte que API renvoie le paramètre dans sa réponse en plus de ce qu’il envoie habituellement en signe de vérification voila donc notre code final au niveau de API : 
 ```python
 @app.route('/api/orders/do', methods=['GET'])
 def create_order():
@@ -69,9 +69,9 @@ Et la réponse sur le site est :
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/09b39e52-8292-49c3-985a-cbe59ba88ff8)
 
 
-Bingo, le paramètre envouter et recu est identique donc tout est synchroniser pour la première requêtes. 
+Et bingo, nous sommes maintenant sur que le passage du paramètre dans la requête fonctionne correctement et que API sait bien la lire pour la renvoyer. 
 
-On va donc effectuer ces mêmes manipulation au second Button pour le rendre fonctionnel.
+On va donc effectuer ces mêmes manipulations au second Button pour le rendre fonctionnel.
 
 Et nous voilà avec 2 boutons fonctionnelle avec des requêtes cohérentes et un passage des bons paramètre
 

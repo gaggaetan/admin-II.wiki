@@ -30,4 +30,50 @@ Sans savoir pourquoi, par défaut, notre requête avait la bonne destination mai
 Après avoir fait ce changement, nous pouvons voir dans l’Inspect de chrome que la requête utilise enfin la bonne adresse de destination, de plus que nous pouvons enfin voir du coter serveur que la requête est bien reçue et retourné avec un statuts 200 :
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/2fb2bae2-53dd-4db8-b9ea-0df42e7f9d64)
 
-# (seldric)
+
+### Un soucis de partage de data dans les requêtes 
+
+Une fois cette résolution effectuer, nous pouvons enfin retenter de comprendre le fonctionnement de ces boutons. Dans un premier temps nos avons le premier bouton `oder product` sur le quel on peut rajouter un paramètre dans ce cas-ci `tet` et ce bouton va nous répondre avec  orderID dans une jolie phrase :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/47a70003-0fc0-4955-85cd-22160619a3b0)
+
+ 
+J’jusqu’ici on peut penser qu’il y a pas eu de soucis et qu’on peut donc passer au second bouton. Après un peu de compréhension , on peut comprendre que le second boutons à besoin comme paramètre l’OrderID rendu précédemment et qu’en réponse on est sensé retrouver oderID reçu et le statuts de la commande qui dans notre cas à un petit soucis : 
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/04e9c605-19cd-4cbe-a74a-5016ae9793cc) 
+
+Nous pouvons donc imaginer ici un soucis avec la seconde requête.
+
+Mais après de nombreuse analyse du code,  des requeté,… Nous décidons de repartir de 0  avec le premier bouton et de commencer par vérifier la transmission du paramètres dans les requêtes et de les afficher au niveau de API. c’est la que nous nous rendons compte qu’ils ne se transmettre pas du tout et que du coup le orderID qu’il nous renvois est renvoyer malger une erreur d’ajout du order dans la DB.
+
+Après des recherches dans html, API et comment les autres requêtes de la page font passer leur paramètres, on à constater (dans inspect network) qu’au qu’un paramètre n’était envouter dans la requête comparer à d’autres requêtes dans la page qui utilise des paramètre comme nous le montre ici la requête :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/496911d2-1169-4dca-9cbb-47975da99f55)
+
+ 
+Et dans nottre requte nous avons pas l’onglet payload avec le parametre. On à pu résoudre cela en corrigeant html qui contenant une erreur et la voici : ` hx-include="[order_id='order_id']"` => `hx-include="[name='order']"`
+Ensuite les paramètres se sont bien envoyer :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/aac9af71-bf6b-4662-9564-738f3fae8094)
+
+ 
+Maintenant que l’information se trouve bien dans la requête, on devrait voir si API la reçoit bien ? Malheureusement non, car celui-ci va tenter de récupérer l’information en parametre avec le nom `product` avec ce bout de code : `product = request.args.get('product')` alors que comme vous pouvez voir dans l’image ci-dessus le nom du paramete est plutôt order. Une fois ce soucis régler avec ceci : `product = request.args.get(‘order’)`
+
+Et pour etre sur que tout est bien régler, on va faire en sorte que API renvoie le paramètre  en plus de ce qu’il envoie en signe de vérification voila donc nottre code final : 
+```python
+@app.route('/api/orders/do', methods=['GET'])
+def create_order():
+    product = request.args.get('order')
+    order_id = str(uuid.uuid4())
+    process_order(order_id, product)
+    return f"Your process {order_id} / {product} has been created"
+```
+Et la réponse sur le site est :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/09b39e52-8292-49c3-985a-cbe59ba88ff8)
+
+
+Bingo, le paramètre envouter et recu est identique donc tout est synchroniser pour la première requêtes. 
+
+On va donc effectuer ces mêmes manipulation au second Button pour le rendre fonctionnel.
+
+Et nous voilà avec 2 boutons fonctionnelle avec des requêtes cohérentes et un passage des bons paramètre
+
+## La conclusion
+
+En conclusion, réalisant que le site avait des soucis de connectivité avec notre API à certains niveau nécessaire pour le TP10.2 (connexion asynchrone), nous avons décidé de résoudre ces soucis avant de nous lancer dans cette partie du TP pour partir sur de bonne bases. Nous nous sommes beaucoup aider de la fonctionnalité Inspect de chrome et plus précisément de son analyse de paquets envoyer/reçu. En plus de cela, les logs de nos container nginx et de API, nous ont fortement aider à résoudre ce soucis. Une fois le tout régler, nous voilà enfin prêt à continuer le TP.

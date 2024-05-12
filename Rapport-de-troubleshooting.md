@@ -33,29 +33,30 @@ Après avoir fait ce changement, nous pouvons voir dans l’Inspect de chrome qu
 
 ### Un soucis de partage de data dans les requêtes 
 
-Une fois cette résolution effectuer, nous pouvons enfin retenter de comprendre le fonctionnement de ces boutons. Dans un premier temps nos avons le premier bouton `oder product` sur le quel on peut rajouter un paramètre dans ce cas-ci `tet` et ce bouton va nous répondre avec  orderID dans une jolie phrase :
+Une fois cette résolution effectuer, nous pouvons enfin retenter de comprendre le fonctionnement des 2 boutons utile pour effectuer le TP10.2. Dans un premier temps nos avons le premier bouton `oder product` sur le quel on peut rajouter un paramètre dans ce cas-ci `tet` et ce bouton va nous répondre avec  orderID dans une jolie phrase :
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/47a70003-0fc0-4955-85cd-22160619a3b0)
 
  
-J’jusqu’ici on peut penser qu’il y a pas eu de soucis et qu’on peut donc passer au second bouton. Après un peu de compréhension , on peut comprendre que le second boutons à besoin comme paramètre l’OrderID rendu précédemment et qu’en réponse on est sensé retrouver oderID reçu et le statuts de la commande qui dans notre cas à un petit soucis : 
+Jusqu’ici on peut penser qu’il y a pas eu de soucis et qu’on peut donc passer au second bouton. Après un peu de compréhension , on peut comprendre que le second boutons à besoin comme paramètre l’OrderID rendu précédemment et qu’en réponse on est sensé retrouver oderID et le statuts de la commande dans la base de donné, qui dans notre cas à l'air de générer un petit soucis : 
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/04e9c605-19cd-4cbe-a74a-5016ae9793cc) 
 
 Nous pouvons donc imaginer ici un soucis avec la seconde requête.
 
-Mais après de nombreuse analyse du code,  des requeté,… Nous décidons de repartir de 0  avec le premier bouton et de commencer par vérifier la transmission du paramètres dans les requêtes et de les afficher au niveau de API. c’est la que nous nous rendons compte qu’ils ne se transmettre pas du tout et que du coup le orderID qu’il nous renvois est renvoyer malger une erreur d’ajout du order dans la DB.
+Mais après de nombreuse analyse du code,  des requetés,… . Nous décidons de repartir de 0 avec le premier bouton et de commencer par vérifier la transmission du paramètres dans sa requêtes et de les afficher au niveau de API une fois reçu. C’est à ce moment ci, que nous nous rendons compte que API n'arrive pas à récupérer le paramètre de la requête et vu que ce paramètre n'impacte pas son retour au niveau de API ce qui nous fait croire que tout s'est bien passé.
 
-Après des recherches dans html, API et comment les autres requêtes de la page font passer leur paramètres, on à constater (dans inspect network) qu’au qu’un paramètre n’était envouter dans la requête comparer à d’autres requêtes dans la page qui utilise des paramètre comme nous le montre ici la requête :
+Après des recherches dans html, API et comment les autres requêtes de la page font passer des paramètres et les récupère au niveau de API, on à constater (dans Inspect network) qu'aucun paramètre n’était envoyer dans la requête comparer à d’autres requêtes de la page qui utilise des paramètre où l'on peut les voir dans le Inspect network de chrome :
+
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/496911d2-1169-4dca-9cbb-47975da99f55)
 
- 
-Et dans nottre requte nous avons pas l’onglet payload avec le parametre. On à pu résoudre cela en corrigeant html qui contenant une erreur et la voici : ` hx-include="[order_id='order_id']"` => `hx-include="[name='order']"`
-Ensuite les paramètres se sont bien envoyer :
+ --------------------------------
+Et dans notre requête nous avons pas l’onglet payload avec le paramètre ce qui nous montre que nos paramètres ne sont pas envoyer dans la requête. On à pu résoudre cela en corrigeant html qui contenais une erreur et la voici : ` hx-include="[order_id='order_id']"` => `hx-include="[name='order']"`
+Apres cette correction, on à pu voir que les paramètres s'envoyais correctement:
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/aac9af71-bf6b-4662-9564-738f3fae8094)
 
  
 Maintenant que l’information se trouve bien dans la requête, on devrait voir si API la reçoit bien ? Malheureusement non, car celui-ci va tenter de récupérer l’information en parametre avec le nom `product` avec ce bout de code : `product = request.args.get('product')` alors que comme vous pouvez voir dans l’image ci-dessus le nom du paramete est plutôt order. Une fois ce soucis régler avec ceci : `product = request.args.get(‘order’)`
 
-Et pour etre sur que tout est bien régler, on va faire en sorte que API renvoie le paramètre  en plus de ce qu’il envoie en signe de vérification voila donc nottre code final : 
+Et pour être sur que tout est bien régler, on va faire en sorte que API renvoie le paramètre dans sa réponse en plus de ce qu’il envoie habituellement en signe de vérification voila donc notre code final au niveau de API : 
 ```python
 @app.route('/api/orders/do', methods=['GET'])
 def create_order():
@@ -68,9 +69,9 @@ Et la réponse sur le site est :
 ![image](https://github.com/gaggaetan/admin-II/assets/104975033/09b39e52-8292-49c3-985a-cbe59ba88ff8)
 
 
-Bingo, le paramètre envouter et recu est identique donc tout est synchroniser pour la première requêtes. 
+Et bingo, nous sommes maintenant sur que le passage du paramètre dans la requête fonctionne correctement et que API sait bien la lire pour la renvoyer. 
 
-On va donc effectuer ces mêmes manipulation au second Button pour le rendre fonctionnel.
+On va donc effectuer ces mêmes manipulations au second Button pour le rendre fonctionnel.
 
 Et nous voilà avec 2 boutons fonctionnelle avec des requêtes cohérentes et un passage des bons paramètre
 

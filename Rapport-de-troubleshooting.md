@@ -7,7 +7,7 @@ Lors de la mise en place du TP 10 et de sa communication asynchrone, nous avons 
 
 ## Outils utilisé pour la résolution
 
-Pendant notre processus de dépannage, nous avons principalement utilisé les **inspect tools** de Chrome, qui nous ont permis de déboguer les pages web. Parmi tous les outils disponibles sur cette page, nous avons principalement utilisé la section "Réseau", qui nous a permis d'analyser les paquets envoyés et reçus, avec leurs statuts, destinations, données, etc.
+Pendant notre troubleshooting, nous avons principalement utilisé les **inspect tools** de Chrome, qui nous ont permis de déboguer les pages web. Parmi tous les outils disponibles sur cette page, nous avons principalement utilisé la section "Réseau", qui nous a permis d'analyser les paquets envoyés et reçus, avec leurs statuts, destinations, données, etc.
 
 Côté serveur, nous avons également utilisé les **logs** renvoyés par nos conteneurs Nginx et API, qui contiennent souvent les erreurs possibles ainsi que les statuts des réponses.
 

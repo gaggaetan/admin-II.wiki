@@ -72,6 +72,18 @@ On va donc effectuer ces mêmes manipulations au second Button pour le rendre fo
 
 Et nous voilà avec 2 boutons fonctionnelle avec des requêtes cohérentes et un passage des bons paramètre
 
+## Une analyse Wireshrark 
+
+Maintenant que tout est résolu, nous pouvons également analyser les paquets envoyés dans Wireshark :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/1aa53fd8-1e28-4d29-8a92-41b920e9d530)
+
+Nous pouvons voir ici les deux requêtes avec leurs réponses. Chacune de ces requêtes correspond à un des boutons pressés sur le site, et chacune a été exécutée avec succès, comme le montre le code de statut 200.
+
+Pour voir plus en détails les informations qui ont été partagée, nous pouvons suivre la trace et voir les échanges :
+![image](https://github.com/gaggaetan/admin-II/assets/104975033/272862fc-f773-410c-a8ca-c9e86926ba03)
+
+En rouge nous avons les requêtes et en bleu la réponse, dans les requêtes, nous avons à chaque fois un `GET` vers la destination (qui contient aussi le paramètre transmis) (=> fluoté en jaune) . Et dans les réponses nous pouvons voir que la réponse s'y retrouve à la fin (=> fluoté en jaune).
+
 ## La conclusion
 
 En conclusion, conscient des problèmes de connectivité entre le site et notre API à certains niveaux nécessaires pour le TP10.2 (communication asynchrone), nous avons pris la décision de résoudre ces problèmes avant de nous lancer dans cette partie du TP, afin de partir sur de bonnes bases. Nous avons largement utilisé la fonctionnalité d'inspection de Chrome, en particulier son analyse des paquets envoyés/reçus. De plus, les logs de nos conteneurs nginx et de l'API nous ont grandement aidés à résoudre ces problèmes. Une fois tout réglé, nous sommes enfin prêts à continuer le TP.

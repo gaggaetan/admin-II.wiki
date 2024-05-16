@@ -8,7 +8,7 @@ L'un des atouts de Checkmk réside dans ses agents performants, écrits en C++ e
 
 Pour les communications, Checkmk Open Source utilise xinetd, un dérivé avancé d’inetd, via le port 6556. Ce protocole, bien que vieillissant, reste efficace pour gérer un grand nombre de connexions avec des ressources matérielles limitées. En résumé, Checkmk se distingue par son historique solide, ses agents puissants, et ses outils de gestion intégrés, offrant une solution complète pour la surveillance réseau.
 
-## Comment fonctionne Checmk ?
+## Comment fonctionne Checkmk ?
 
 près avoir exploré les différentes versions de Checkmk et leurs spécificités, il est important de comprendre comment fonctionne ce logiciel de surveillance réseau en se concentrant sur son architecture et les services qui le composent.
 
